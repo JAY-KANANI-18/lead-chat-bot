@@ -1,0 +1,21 @@
+{
+  "name": "ai-lead-chatbot-widget",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "postbuild": "node -e \"(fs=>{try{fs.copyFileSync('dist/widget.js','../public/widget.js');console.log('Copied to ../public/widget.js')}catch(e){console.warn('copy to root public failed',e.message)}try{fs.copyFileSync('dist/widget.js','../backend/next-api/public/widget.js');console.log('Copied to ../backend/next-api/public/widget.js')}catch(e){console.warn('copy to next public failed',e.message)}})(require('fs'))\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.2",
+    "vite": "^5.4.2",
+    "vite-plugin-css-injected-by-js": "^3.1.1"
+  }
+}

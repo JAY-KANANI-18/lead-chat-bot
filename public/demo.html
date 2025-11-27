@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Lead Chatbot Demo</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+      }
+      .muted {
+        color: #6b7280;
+      }
+      .card {
+        max-width: 720px;
+        padding: 16px 20px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #fff;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      input[type="url"] {
+        padding: 8px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        min-width: 320px;
+      }
+      button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #111827;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>AI Lead Chatbot Demo</h1>
+    <p class="muted">
+      This page loads the chat widget and points it at the running API.
+    </p>
+
+    <div class="card">
+      <div>
+        By default, this page uses the Node API at
+        <code>http://localhost:4000</code>.
+      </div>
+      <div class="row">
+        <label for="apiUrl">API Base URL</label>
+        <input id="apiUrl" type="url" value="http://localhost:4000" />
+        <button id="apply">Apply</button>
+        <button id="reset" class="secondary" title="Clears local session id">
+          Reset Session
+        </button>
+      </div>
+      <p class="muted">
+        Open this file at <a href="/demo.html">/demo.html</a> via the Node
+        server: <code>http://localhost:4000/demo.html</code>.
+      </p>
+      <p class="muted">
+        Then click the blue chat bubble in the bottom-right corner.
+      </p>
+    </div>
+
+    <script>
+      // Default config — can be changed via the UI above
+      window.ChatbotConfig = {
+        primaryColor: "#2563eb",
+        logo: "",
+        greeting:
+          "Hello! I can help you get an insurance quote in 4 quick steps.",
+        apiBaseUrl: "http://localhost:4000",
+      };
+
+      // Simple controls to tweak API base URL and reset session
+      window.addEventListener("DOMContentLoaded", function () {
+        var apiUrl = document.getElementById("apiUrl");
+        var apply = document.getElementById("apply");
+        var reset = document.getElementById("reset");
+
+        apply.addEventListener("click", function () {
+          var v = (apiUrl.value || "").trim().replace(/\/$/, "");
+          if (!v) return;
+          window.ChatbotConfig.apiBaseUrl = v;
+          if (window.ChatbotWidget && window.ChatbotWidget.init) {
+            window.ChatbotWidget.init(window.ChatbotConfig);
+          }
+        });
+
+        reset.addEventListener("click", function () {
+          try {
+            localStorage.removeItem("ai_chatbot_session_id");
+            alert("Session reset. The next message will start a new flow.");
+          } catch (e) {}
+        });
+      });
+    </script>
+
+    <!-- Load the widget from the same host (Node server serves /widget.js) -->
+    <script src="./widget.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+#ai-chatbot-container { position: fixed; bottom: 20px; right: 20px; z-index: 999999; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+.ai-chatbot-bubble { width: 56px; height: 56px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.16); cursor: pointer; }
+.ai-chatbot-window { width: 340px; max-height: 520px; background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.18); overflow: hidden; display: flex; flex-direction: column; }
+.ai-chatbot-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #eee; }
+.ai-chatbot-header img { width: 24px; height: 24px; border-radius: 6px; }
+.ai-chatbot-title { font-weight: 600; font-size: 14px; }
+.ai-chatbot-messages { padding: 12px; overflow-y: auto; flex: 1; background: #f9fafb; }
+.ai-chatbot-input { border-top: 1px solid #eee; padding: 10px; display: flex; gap: 8px; }
+.ai-chatbot-input input { flex: 1; padding: 10px 12px; border: 1px solid #ddd; border-radius: 12px; outline: none; font-size: 14px; }
+.ai-chatbot-input button { padding: 10px 12px; border: none; border-radius: 12px; color: #fff; cursor: pointer; font-weight: 600; }
+.ai-msg { display: inline-block; padding: 8px 12px; border-radius: 12px; margin: 6px 0; font-size: 14px; max-width: 85%; }
+.ai-msg.bot { background: #fff; border: 1px solid #e5e7eb; }
+.ai-msg.user { background: var(--primary-color); color: #fff; margin-left: auto; }
+.ai-typing { display: inline-flex; gap: 4px; padding: 6px 10px; border-radius: 12px; background: #fff; border: 1px solid #e5e7eb; }
+.ai-dot { width: 6px; height: 6px; border-radius: 9999px; background: #6b7280; opacity: 0.5; animation: blink 1.2s infinite ease-in-out; }
+.ai-dot:nth-child(2) { animation-delay: 0.2s; }
+.ai-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@media (max-width: 480px) { .ai-chatbot-window { width: calc(100vw - 24px); height: 70vh; max-height: 70vh; } }
